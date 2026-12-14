@@ -6,26 +6,31 @@ var CONFIG = {
   /* >>> 1) SEU WHATSAPP: só números, com 55 + DDD + número. Ex.: 5581992667748 */
   whatsapp: "5581992667748",
 
-  /* >>> 2) LINK DE COMPRA (Hotmart, Kiwify, Eduzz...). Cole o link do checkout. */
-  linkCompra: "https://pay.hotmart.com/TROQUE-ESTE-LINK",
+  /* >>> 2) HOTMART. Código do produto (final do link do marketplace) */
+  hotmartProduto: "A108909806F",
 
-  /* >>> 3) ARQUIVO DA VERSÃO GRÁTIS. Pode ser um caminho dentro do site
-         (ex.: "downloads/DAxcel-GRATIS.zip") ou um link externo (Google Drive etc.). */
+  /* >>> 3) ARQUIVO DA VERSÃO GRÁTIS. Caminho dentro do site ou link externo (Drive etc.) */
   linkGratis: "downloads/DAxcel-GRATIS.zip",
 
   /* >>> 4) MENSAGENS que aparecem prontas no WhatsApp */
   msgInteresse: "Olá! Quero conhecer o D’Axcel.",
   msgCompra:    "Olá! Quero comprar o D’Axcel pelo WhatsApp.",
 
-  /* >>> 5) PLANOS E PREÇOS (exemplo: teste e ajuste. "destaque: true" realça o plano) */
+  /* >>> 5) PLANOS. "oferta" = código da oferta criada no Hotmart para ESSE preço
+         (Hotmart > Produto > Planos e ofertas > cada oferta tem um código "off=XXXX").
+         Deixe "" se ainda não criou: o botão abre o checkout padrão do produto.
+         "antes": preço cheio riscado (só use se for real). "" = não mostra. */
   planos: [
-    { nome: "Essencial", preco: "R$ 297", nota: "pagamento único",
+    { nome: "Essencial",    preco: "R$ 150", antes: "", nota: "pagamento único", oferta: "1dbmd8xv",
       itens: ["1 computador", "Tutorial em PDF", "Atualizações da versão 1", "Suporte por WhatsApp (30 dias)"] },
-    { nome: "Profissional", preco: "R$ 597", nota: "pagamento único", destaque: true,
+    { nome: "Profissional", preco: "R$ 250", antes: "", nota: "pagamento único", oferta: "", destaque: true,
       itens: ["Até 3 computadores", "Implantação de 1 hora por vídeo", "Atualizações da versão 1", "Suporte por WhatsApp (90 dias)"] },
-    { nome: "Rede", preco: "R$ 1.197", nota: "pagamento único",
-      itens: ["Até 10 computadores", "Cadastro inicial dos seus insumos", "Atualizações por 12 meses", "Suporte prioritário (12 meses)"] }
-  ]
+    { nome: "Rede",         preco: "R$ 350", antes: "", nota: "pagamento único", oferta: "",
+      itens: ["Até 5 computadores", "Cadastro inicial dos seus insumos", "Atualizações por 12 meses", "Suporte prioritário (12 meses)"] }
+  ],
+
+  /* >>> 6) Selo exibido nos planos. "" = sem selo */
+  selo: "Preço de lançamento"
 };
 
 /* ============================================================
@@ -40,18 +45,34 @@ var CONFIG = {
     a.href = zap(a.dataset.zap === "compra" ? CONFIG.msgCompra : CONFIG.msgInteresse);
     a.target = "_blank"; a.rel = "noopener";
   });
-  document.querySelectorAll("[data-comprar]").forEach(function (a) { a.href = CONFIG.linkCompra; a.target = "_blank"; a.rel = "noopener"; });
+  function checkout(oferta) { return "https://pay.hotmart.com/" + CONFIG.hotmartProduto + (oferta ? "?off=" + oferta : ""); }
+  var ofertaPadrao = (CONFIG.planos[0] && CONFIG.planos[0].oferta) || "";
+  document.querySelectorAll("[data-comprar]").forEach(function (a) { a.href = checkout(ofertaPadrao); a.target = "_blank"; a.rel = "noopener"; });
   document.querySelectorAll("[data-gratis]").forEach(function (a) { a.href = CONFIG.linkGratis; a.setAttribute("download", ""); });
 
   /* ----- planos ----- */
   var box = document.getElementById("planos");
-  if (box) box.innerHTML = CONFIG.planos.map(function (p) {
-    return '<div class="plan rv' + (p.destaque ? " hl" : "") + '"><small>' + (p.destaque ? "Mais escolhido" : "&nbsp;") + "</small>" +
-      "<h3>" + p.nome + '</h3><div class="p">' + p.preco + " <span>" + p.nota + "</span></div><ul>" +
+  if (box) box.innerHTML = CONFIG.planos.map(function (p, k) {
+    return '<div class="plan rv' + (p.destaque ? " hl" : "") + '"><small>' + (CONFIG.selo || "&nbsp;") + "</small>" +
+      "<h3>" + p.nome + '</h3><div class="p">' + (p.antes ? "<s>" + p.antes + "</s> " : "") + p.preco + " <span>" + p.nota + "</span></div><ul>" +
       p.itens.map(function (i) { return "<li>" + i + "</li>"; }).join("") + "</ul>" +
-      '<a class="btn" href="' + CONFIG.linkCompra + '" target="_blank" rel="noopener">Comprar agora</a>' +
+      '<a class="btn" data-comprar data-oferta="' + (p.oferta || "") + '" id="hm_plano' + k + '" href="' + checkout(p.oferta) + '" target="_blank" rel="noopener">Comprar agora</a>' +
       '<a class="btn ghost sm" style="margin-top:12px;text-align:center" href="' + zap(CONFIG.msgCompra + " Plano: " + p.nome + ".") + '" target="_blank" rel="noopener">Comprar pelo WhatsApp</a></div>';
   }).join("");
+
+  /* ----- checkout da Hotmart em janela sobreposta (se o script carregar; senão, o link normal abre) ----- */
+  var hm = document.createElement("script");
+  hm.src = "https://checkout.hotmart.com/lib/hotmart-checkout-elements.js";
+  hm.onload = function () {
+    try {
+      document.querySelectorAll("[data-comprar]").forEach(function (a, n) {
+        if (!a.id) a.id = "hm_btn" + n;
+        var o = a.dataset.oferta !== undefined ? a.dataset.oferta : ofertaPadrao;
+        checkoutElements.init("overlayCheckout", o ? { off: o } : {}).attach("#" + a.id);
+      });
+    } catch (e) { /* mantém o link normal */ }
+  };
+  document.head.appendChild(hm);
 
   /* ----- fumaça discreta (monocromática) ----- */
   var cv = document.getElementById("smoke"), cx = cv.getContext("2d"), W, H, bl = [];

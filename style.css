@@ -19,7 +19,8 @@ a{color:inherit;text-decoration:none}
 header{position:fixed;inset:0 0 auto 0;z-index:60;border-bottom:1px solid transparent;transition:.35s}
 header.sc{background:rgba(13,13,15,.9);backdrop-filter:blur(10px);border-color:var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo{font-family:var(--serif);font-size:20px;letter-spacing:.32em;color:var(--ivory)}
+.logo{font-family:var(--serif);font-size:20px;letter-spacing:.32em;color:var(--ivory);display:flex;align-items:center;gap:12px}
+.logo .lg{height:34px;width:auto}
 .logo b{color:var(--gold);font-weight:400}
 .menu{display:flex;gap:30px;align-items:center}
 .menu a:not(.btn){font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);padding:6px 0;border-bottom:1px solid transparent;transition:.3s}
@@ -130,3 +131,33 @@ footer{padding:44px 0;border-top:1px solid var(--line);color:var(--mute);font-si
   section{padding:84px 0}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* ---- v3: logo, hero em duas colunas, faixa, passos, barra fixa ---- */
+.herogrid{display:grid;grid-template-columns:1.15fr 1fr;gap:50px;align-items:center}
+.heroart{position:relative;min-height:420px;display:flex;align-items:center;justify-content:center}
+.heroart .halo{position:absolute;width:78%;opacity:.16;filter:blur(2px);animation:flut 9s ease-in-out infinite}
+.floatscreen{position:relative;width:100%;border:1px solid var(--line2);box-shadow:0 40px 90px rgba(0,0,0,.65);transform:perspective(1000px) rotateY(-9deg) rotateX(3deg);transition:transform .6s;animation:flut 8s ease-in-out infinite}
+.floatscreen:hover{transform:perspective(1000px) rotateY(0) rotateX(0)}
+.floatscreen img{display:block;width:100%}
+@keyframes flut{50%{translate:0 -12px}}
+.strip{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;background:rgba(255,255,255,.012)}
+.strip .track{display:flex;gap:56px;width:max-content;animation:run 38s linear infinite}
+.strip span{font-size:12px;letter-spacing:.42em;color:var(--mute);white-space:nowrap}
+.strip span::after{content:"◆";color:var(--gold);margin-left:56px;font-size:8px}
+@keyframes run{to{transform:translateX(-50%)}}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:56px;background:var(--line);border:1px solid var(--line)}
+.st{background:var(--bg);padding:42px 34px}
+.st i{font-style:normal;font-family:var(--serif);font-size:46px;color:var(--gold)}
+.st b{display:block;font-family:var(--serif);font-weight:400;font-size:26px;margin:10px 0 8px}
+.st span{color:var(--mute)}
+.plan s{font-size:20px;color:var(--mute);margin-right:6px}
+.lgf{height:54px;opacity:.85;margin-bottom:16px}
+.stickycta{display:none}
+@media(max-width:860px){
+  .herogrid{grid-template-columns:1fr}.heroart{min-height:240px;order:-1;margin-top:20px}
+  .floatscreen{transform:none}.steps3{grid-template-columns:1fr}
+  .stickycta{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:65;padding:10px 14px;background:rgba(13,13,15,.94);border-top:1px solid var(--line)}
+  .stickycta .btn{flex:1;text-align:center;padding:13px 10px}
+  footer{padding-bottom:90px}
+  .hero{padding-top:90px}
+}
