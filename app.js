@@ -23,9 +23,9 @@ var CONFIG = {
   planos: [
     { nome: "Essencial",    preco: "R$ 150", antes: "", nota: "pagamento único", oferta: "1dbmd8xv",
       itens: ["1 computador", "Tutorial em PDF", "Atualizações da versão 1", "Suporte por WhatsApp (30 dias)"] },
-    { nome: "Suporte", preco: "R$ 250", antes: "", nota: "pagamento único", oferta: "7sqdqurs", destaque: true,
+    { nome: "Suporte", preco: "R$ 250", antes: "", nota: "pagamento único", oferta: "bdqchlze", destaque: true,
       itens: ["Até 3 computadores", "Implantação de 1 hora por vídeo", "Atualizações da versão 1", "Suporte por WhatsApp (90 dias)"] },
-    { nome: "Rede",         preco: "R$ 350", antes: "", nota: "pagamento único", oferta: "bdqchlze",
+    { nome: "Rede",         preco: "R$ 350", antes: "", nota: "pagamento único", oferta: "7sqdqurs",
       itens: ["Até 5 computadores", "Cadastro inicial dos seus insumos", "Atualizações por 12 meses", "Suporte prioritário (12 meses)"] }
   ],
 
