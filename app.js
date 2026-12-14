@@ -1,5 +1,5 @@
 /* ============================================================
-   D'AXCEL · CONFIGURAÇÃO  (É AQUI QUE VOCÊ TROCA AS COISAS)
+   CONFIGURAÇÃ
    ============================================================ */
 var CONFIG = {
 
@@ -10,7 +10,7 @@ var CONFIG = {
   hotmartProduto: "A108909806F",
 
   /* >>> 3) ARQUIVO DA VERSÃO GRÁTIS. Caminho dentro do site ou link externo (Drive etc.) */
-  linkGratis: "downloads/DAxcel-GRATIS.zip",
+  linkGratis: "https://wa.me/5581992667748?text=Oii!%20Queria%20testar%20a%20vers%C3%A3o%20gratis%20do%20D%27axcel%20-%20Insumos",
 
   /* >>> 4) MENSAGENS que aparecem prontas no WhatsApp */
   msgInteresse: "Olá! Quero conhecer o D’Axcel.",
@@ -23,9 +23,9 @@ var CONFIG = {
   planos: [
     { nome: "Essencial",    preco: "R$ 150", antes: "", nota: "pagamento único", oferta: "1dbmd8xv",
       itens: ["1 computador", "Tutorial em PDF", "Atualizações da versão 1", "Suporte por WhatsApp (30 dias)"] },
-    { nome: "Profissional", preco: "R$ 250", antes: "", nota: "pagamento único", oferta: "", destaque: true,
+    { nome: "Suporte", preco: "R$ 250", antes: "", nota: "pagamento único", oferta: "7sqdqurs", destaque: true,
       itens: ["Até 3 computadores", "Implantação de 1 hora por vídeo", "Atualizações da versão 1", "Suporte por WhatsApp (90 dias)"] },
-    { nome: "Rede",         preco: "R$ 350", antes: "", nota: "pagamento único", oferta: "",
+    { nome: "Rede",         preco: "R$ 350", antes: "", nota: "pagamento único", oferta: "bdqchlze",
       itens: ["Até 5 computadores", "Cadastro inicial dos seus insumos", "Atualizações por 12 meses", "Suporte prioritário (12 meses)"] }
   ],
 
